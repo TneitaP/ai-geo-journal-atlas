@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#113d42">
+  <meta name="description" content="查询、比较地球科学与人工智能期刊，按贡献取向和出版集团浏览。">
+  <link rel="icon" href="./assets/ai-geo.png?v=d35e089d5b83aad2">
+  <link rel="stylesheet" href="./assets/workbench.css?v=602d6df2a6541339">
+  <link rel="stylesheet" href="./assets/public.css?v=be82635e432b57d4">
+  <title>AI × Geo · 选刊工作台</title>
+  <script defer src="./assets/catalog-shared.js?v=d73bf931a13a54bd"></script>
+  <script defer src="./assets/public.js?v=b7ac242565ce5570"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap mast-in"><div class="wordmark"><img class="mark" src="./assets/ai-geo.png?v=d35e089d5b83aad2" width="36" height="36" alt=""><b>AI <i>×</i> Geo</b><span class="mast-name">选刊工作台</span></div><span id="published"></span></div></header>
+<nav class="tabs wrap" aria-label="工作区"><button data-tab="atlas" aria-current="page">期刊地图</button><button data-tab="clusters">期刊聚类</button><button data-tab="compare">期刊比较</button></nav>
+<main class="wrap">
+  <div id="message" role="status" aria-live="polite"></div>
+  <section class="view" id="atlas"><div class="headline"><div><h1>期刊地图</h1><p id="summary">正在加载期刊目录…</p></div></div>
+    <section class="card search-card"><div class="searchbar"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="query" type="search" aria-label="搜索期刊" placeholder="搜索刊名、简称、ISSN 或收稿范围"></label>
+      <label>研究主题 <select id="topic"></select></label><button id="clear" class="linkbtn">清除</button></div>
+      <div class="tagbar"><span>贡献取向</span><div id="tag-buttons"></div><select id="tag-mode" aria-label="多标签组合"><option value="any">任一匹配</option><option value="all">全部匹配</option></select></div>
+      <div id="metric-filters" class="filter-more" hidden><label>指标年份 <select id="year"></select></label>
+        <label id="subject-wrap">学科 <select id="subject"></select></label><label id="quartile-wrap">分区 <select id="quartile"><option value="">不限</option><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option></select></label>
+        <label id="min-wrap">最低 JIF <input id="jif-min" type="number" min="0" step="0.1"></label><label id="max-wrap">最高 JIF <input id="jif-max" type="number" min="0" step="0.1"></label>
+        <label><input type="checkbox" id="include-unknown"> 保留指标未知项</label></div>
+    </section>
+    <div class="atlas-grid"><section class="card"><div class="card-head"><h2>检索结果</h2><span id="result-count"></span></div>
+      <div class="scroll results-scroll"><table class="results-table"><thead id="head"></thead><tbody id="results"></tbody></table></div></section>
+      <div id="atlas-detail-slot"><aside id="journal-detail" class="card detail-card"><div class="card-head"><h2>期刊详情</h2></div><div id="detail"></div></aside></div></div>
+  </section>
+  <section class="view" id="clusters" hidden><div class="headline"><div><h1>期刊聚类</h1><p id="group-summary"></p></div></div>
+    <section class="card cluster-card"><div class="card-head cluster-controls"><div class="segmented" aria-label="分组方式"><button data-mode="tags" aria-pressed="true">贡献取向</button><button data-mode="publishers" aria-pressed="false">出版方</button></div></div><div id="group-buttons"></div></section>
+    <div class="atlas-grid"><section class="card" id="group-card" hidden><div class="card-head"><h2 id="group-title"></h2><span id="member-count"></span></div><div class="scroll cluster-list"><table><thead><tr><th>期刊</th><th>出版品牌</th><th>Zotero存档</th></tr></thead><tbody id="members"></tbody></table></div></section><div id="group-detail-slot"></div></div>
+  </section>
+  <section class="view" id="compare" hidden><div class="headline"><div><h1>期刊比较</h1><p>选择最多五本期刊，并排查看范围、贡献取向与审稿时长。</p></div></div>
+    <section class="card padded"><div class="compare-tools"><label>候选期刊 <select id="compare-add"></select></label><button id="add-peer">加入比较</button><label id="compare-year-wrap" hidden>指标年份 <select id="compare-year"></select></label></div>
+    <div id="compare-chips"></div><div class="scroll" id="comparison"></div></section>
+  </section>
+  <footer class="public-footer"><span id="stamp"></span><a href="https://jcr.clarivate.com/jcr/home" target="_blank" rel="noreferrer">JCR 指标来源 ↗</a></footer>
+</main></body></html>
