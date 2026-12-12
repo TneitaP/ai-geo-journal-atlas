@@ -114,6 +114,12 @@ def run(site, base, output=None, live=False, executable=None):
         years = sorted({m["year"] for j in rows for m in j["metrics"] + j["ranks"]}, reverse=True)
         assert tab.js("Array.from(document.querySelector('#year').options, o=>+o.value)") == years
         tab.click("#clear")
+        topics = {t for j in rows for t in j["topics"]}
+        if topics:
+            choice = sorted(topics)[0]
+            tab.value("#topic", choice)
+            assert tab.js("document.querySelectorAll('#results [data-id]').length") == sum(choice in j["topics"] for j in rows)
+            tab.click("#clear")
         for year in years:
             tab.value("#year", str(year))
             allowed = {j["id"]: m["jif"] for j in rows for m in j["metrics"] if m["year"] == year}

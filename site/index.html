@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./assets/public.css?v=be82635e432b57d4">
   <title>AI × Geo · 选刊工作台</title>
   <script defer src="./assets/catalog-shared.js?v=d73bf931a13a54bd"></script>
-  <script defer src="./assets/public.js?v=b7ac242565ce5570"></script>
+  <script defer src="./assets/public.js?v=1a499a27a398ae7b"></script>
 </head>
 <body>
 <header class="mast"><div class="wrap mast-in"><div class="wordmark"><img class="mark" src="./assets/ai-geo.png?v=d35e089d5b83aad2" width="36" height="36" alt=""><b>AI <i>×</i> Geo</b><span class="mast-name">选刊工作台</span></div><span id="published"></span></div></header>
@@ -18,8 +18,8 @@
 <main class="wrap">
   <div id="message" role="status" aria-live="polite"></div>
   <section class="view" id="atlas"><div class="headline"><div><h1>期刊地图</h1><p id="summary">正在加载期刊目录…</p></div></div>
-    <section class="card search-card"><div class="searchbar"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="query" type="search" aria-label="搜索期刊" placeholder="搜索刊名、简称、ISSN 或收稿范围"></label>
-      <label>研究主题 <select id="topic"></select></label><button id="clear" class="linkbtn">清除</button></div>
+    <section class="filter-box" aria-label="筛选期刊"><div class="filter-top"><label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" aria-label="搜索期刊" placeholder="搜索刊名、简称、ISSN 或收稿范围"></label>
+      <label>期刊领域与主题 <select id="topic"></select></label><button id="clear" class="linkbtn">清除</button></div>
       <div class="tagbar"><span>贡献取向</span><div id="tag-buttons"></div><select id="tag-mode" aria-label="多标签组合"><option value="any">任一匹配</option><option value="all">全部匹配</option></select></div>
       <div id="metric-filters" class="filter-more" hidden><label>指标年份 <select id="year"></select></label>
         <label id="subject-wrap">学科 <select id="subject"></select></label><label id="quartile-wrap">分区 <select id="quartile"><option value="">不限</option><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option></select></label>

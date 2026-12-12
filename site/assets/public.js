@@ -86,7 +86,7 @@ function details(id) {
         sourceLink(j.evidence,'范围依据') + '</div><div class="detail-block"><h4>出版方</h4><p>' + el([...new Set([j.publisher_group,j.brand])].filter(Boolean).join(' · ')) + '</p>' +
         sourceLink(j.submission,'投稿与作者指南') + '</div><div class="detail-block"><h4>审稿时长</h4>' + timing + '</div>' +
         '<div class="detail-block"><h4>Zotero存档</h4><p>' + archive(j) + (j.article_count == null ? '' : ' 篇') + ' · 统计日期 ' + el(catalog.statistics_date) + '</p></div>' +
-        (j.topics.length ? '<div class="detail-block"><h4>期刊研究主题</h4>' + esc(j.topics.join('、')) + '</div>' : '') +
+        (j.topics.length ? '<div class="detail-block"><h4>期刊领域与主题</h4>' + esc(j.topics.join('、')) + '</div>' : '') +
         (metric || rank ? '<div class="detail-block"><h4>公开年度指标</h4>' + metric + rank + '</div>' : '') +
         '<div class="page-actions"><button data-peer="' + esc(j.id) + '">' + (state.peers.includes(j.id) ? '查看比较' : '加入比较') + '</button></div>';
 }
@@ -109,7 +109,7 @@ function groups() {
 function comparison() {
     const peers = state.peers.map(id => byId.get(id)), y = year(), fields = yearFields(y);
     const rows = [['收稿范围',j=>el(j.scope)],['贡献取向',tagsFor],['出版集团 / 品牌',j=>el([...new Set([j.publisher_group,j.brand])].filter(Boolean).join(' · '))],
-        ['外审后首决（天）',j=>timeCell(j,'first_reviewed')],['投稿至录用（天）',j=>timeCell(j,'acceptance')],['研究主题',j=>el(j.topics.join('、'))],
+        ['外审后首决（天）',j=>timeCell(j,'first_reviewed')],['投稿至录用（天）',j=>timeCell(j,'acceptance')],['期刊领域与主题',j=>el(j.topics.join('、'))],
         ['Nature Index',j=>el(j.nature_index)],['Zotero存档 · '+(catalog.statistics_date || '未统计'),archive]];
     if (fields.jif) rows.push(['JIF · ' + y,j=>el(metrics(j,y,'').jif)]);
     if (fields.jcr) rows.push(['JCR 学科分区 · ' + y,j=>el(ranks(j,y).map(r=>r.subject+' Q'+r.quartile).join(' / '))]);
@@ -170,7 +170,7 @@ async function start() {
     yearList=[...new Set(catalog.journals.flatMap(j=>[...j.metrics,...j.ranks].map(m=>m.year)))].sort((a,b)=>b-a);
     options('year',yearList); options('compare-year',yearList); changeYear(yearList[0] || 0);
     $('metric-filters').hidden=$('compare-year-wrap').hidden=!yearList.length;
-    options('topic',[...new Set(names.flatMap(j=>j.topics))].sort(pinyinOrder.compare),'全部主题');
+    options('topic',[...new Set(names.flatMap(j=>j.topics))].sort(pinyinOrder.compare),'全部领域与主题');
     $('topic').closest('label').hidden = $('topic').options.length === 1;
     $('compare-add').innerHTML=names.map(j=>opt(j.id,displayName(j))).join('');
     $('tag-buttons').innerHTML=Object.entries(catalog.tags).filter(([k])=>names.some(j=>k in j.tags)).map(([k,v])=>'<button class="chip" data-tag="'+esc(k)+'">'+esc(v)+'</button>').join('');
