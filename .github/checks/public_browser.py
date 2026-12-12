@@ -14,7 +14,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urlsplit
 from urllib.request import Request, urlopen
 
-from chromium_probe import browser
+from chromium_probe import browser, check_theme
 
 
 @contextmanager
@@ -98,6 +98,10 @@ def run(site, base, output=None, live=False, executable=None):
             tab.go(url)
             tab.wait("document.documentElement.dataset.release===" + json.dumps(manifest["release"]))
         navigate(base)
+        check_theme(tab, base, output)
+        assert tab.js("document.querySelector('header #published') === null")
+        assert tab.js("document.querySelector('footer #published').textContent.length > 0")
+        tested.append("圆形明暗切换按钮、刷新后保留偏好和页脚发布日期")
         assert tab.js("document.querySelectorAll('#results tr [data-id]').length") == len(rows)
         tab.click('[data-sort="archive"]')
         order = tab.js("Array.from(document.querySelectorAll('#results [data-id]'), b=>b.dataset.id)")
@@ -153,6 +157,7 @@ def run(site, base, output=None, live=False, executable=None):
         tested.append("两种聚类、折叠默认状态与各组去重名单")
 
         navigate(base + "?tab=compare")
+        assert tab.js("getComputedStyle(document.documentElement).colorScheme") == "dark"
         for alias in ("NC", "SA"):
             tab.value("#compare-add", by_alias[alias]["id"])
             tab.click("#add-peer")

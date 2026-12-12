@@ -123,6 +123,41 @@ class Browser:
         raise AssertionError("浏览器没有打开预期的附件标签页")
 
 
+def check_theme(tab, url, evidence=None):
+    """Exercise both palettes in a new browser profile and leave dark mode active."""
+    def emulate(scheme):
+        tab.command("Emulation.setEmulatedMedia", features=[{"name": "prefers-color-scheme", "value": scheme}])
+        tab.wait("getComputedStyle(document.documentElement).colorScheme === " + json.dumps(scheme))
+
+    emulate("dark")
+    assert tab.js("document.querySelector('.mast #theme-toggle').getAttribute('aria-pressed')") == "true"
+    emulate("light")
+    assert tab.js("""(() => {
+        const button = document.querySelector('.mast #theme-toggle');
+        const rect = button.getBoundingClientRect();
+        return button.type === 'button' && button.getAttribute('aria-label') &&
+            rect.width === rect.height && rect.width >= 36 && getComputedStyle(button).borderRadius === '50%';
+    })()""")
+    surface = "getComputedStyle(document.querySelector('.filter-box')).backgroundColor"
+    light = tab.js(surface)
+    tab.js("document.getElementById('theme-toggle').focus()")
+    enter = dict(key="Enter", code="Enter", windowsVirtualKeyCode=13)
+    tab.command("Input.dispatchKeyEvent", type="keyDown", text="\r", **enter)
+    tab.command("Input.dispatchKeyEvent", type="keyUp", **enter)
+    tab.wait("document.querySelector('#theme-toggle').getAttribute('aria-pressed') === 'true'")
+    dark = tab.js(surface)
+    assert light != dark
+    tab.go(url)
+    assert tab.js(surface) == dark
+    assert tab.js("getComputedStyle(document.documentElement).colorScheme") == "dark"
+    if evidence:
+        tab.screenshot(evidence / "dark.png")
+    tab.click("#theme-toggle")
+    assert tab.js(surface) == light
+    assert tab.js("document.querySelector('#theme-toggle').getAttribute('aria-pressed')") == "false"
+    tab.click("#theme-toggle")
+
+
 @contextmanager
 def browser(profile, executable=None):
     exe = chromium(executable)

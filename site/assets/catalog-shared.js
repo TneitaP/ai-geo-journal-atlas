@@ -1,5 +1,46 @@
 'use strict';
 const $ = id => document.getElementById(id);
+
+// Both pages load this file in <head> so the first paint uses the selected palette.
+function initTheme() {
+    const key = 'ai-geo-journal-atlas.theme';
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const root = document.documentElement;
+    let preference;
+    try {
+        preference = localStorage.getItem(key);
+    } catch (error) {
+        if (error.name !== 'SecurityError') throw error;
+    }
+
+    function apply() {
+        const dark = preference ? preference === 'dark' : system.matches;
+        root.dataset.theme = dark ? 'dark' : 'light';
+        const toggle = $('theme-toggle');
+        if (!toggle) return;
+        toggle.setAttribute('aria-pressed', String(dark));
+        toggle.title = dark ? '切换到浅色模式' : '切换到深色模式';
+        document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--mast').trim();
+    }
+
+    apply();
+    document.addEventListener('DOMContentLoaded', () => {
+        apply();
+        system.addEventListener('change', apply);
+        $('theme-toggle').addEventListener('click', () => {
+            preference = root.dataset.theme === 'light' ? 'dark' : 'light';
+            apply();
+            try {
+                localStorage.setItem(key, preference);
+            } catch (error) {
+                // With storage blocked or full, the switch still works for the current page.
+                if (!['SecurityError', 'QuotaExceededError'].includes(error.name)) throw error;
+            }
+        });
+    });
+}
+initTheme();
+
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const opt = (value, label) => '<option value="' + esc(value) + '">' + esc(label) + '</option>';
 const el = (v, fallback = '—') => v == null || v === '' ? fallback : esc(v);

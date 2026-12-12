@@ -4,16 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#113d42">
+  <script src="./assets/catalog-shared.js?v=fe043726c4697c24"></script>
   <meta name="description" content="查询、比较地球科学与人工智能期刊，按贡献取向和出版集团浏览。">
   <link rel="icon" href="./assets/ai-geo.png?v=d35e089d5b83aad2">
-  <link rel="stylesheet" href="./assets/workbench.css?v=602d6df2a6541339">
-  <link rel="stylesheet" href="./assets/public.css?v=be82635e432b57d4">
+  <link rel="stylesheet" href="./assets/workbench.css?v=3408dd17de2eeccd">
+  <link rel="stylesheet" href="./assets/public.css?v=e15747e732caa277">
   <title>AI × Geo · 选刊工作台</title>
-  <script defer src="./assets/catalog-shared.js?v=d73bf931a13a54bd"></script>
   <script defer src="./assets/public.js?v=1a499a27a398ae7b"></script>
 </head>
 <body>
-<header class="mast"><div class="wrap mast-in"><div class="wordmark"><img class="mark" src="./assets/ai-geo.png?v=d35e089d5b83aad2" width="36" height="36" alt=""><b>AI <i>×</i> Geo</b><span class="mast-name">选刊工作台</span></div><span id="published"></span></div></header>
+<header class="mast">
+  <div class="wrap mast-in">
+    <div class="wordmark"><img class="mark" src="./assets/ai-geo.png?v=d35e089d5b83aad2" width="36" height="36" alt=""><b>AI <i>×</i> Geo</b><span class="mast-name">选刊工作台</span></div>
+    <button type="button" id="theme-toggle" aria-label="深色模式" aria-pressed="false"></button>
+  </div>
+</header>
 <nav class="tabs wrap" aria-label="工作区"><button data-tab="atlas" aria-current="page">期刊地图</button><button data-tab="clusters">期刊聚类</button><button data-tab="compare">期刊比较</button></nav>
 <main class="wrap">
   <div id="message" role="status" aria-live="polite"></div>
@@ -38,5 +43,9 @@
     <section class="card padded"><div class="compare-tools"><label>候选期刊 <select id="compare-add"></select></label><button id="add-peer">加入比较</button><label id="compare-year-wrap" hidden>指标年份 <select id="compare-year"></select></label></div>
     <div id="compare-chips"></div><div class="scroll" id="comparison"></div></section>
   </section>
-  <footer class="public-footer"><span id="stamp"></span><a href="https://jcr.clarivate.com/jcr/home" target="_blank" rel="noreferrer">JCR 指标来源 ↗</a></footer>
+  <footer class="public-footer">
+    <span id="stamp"></span>
+    <span id="published"></span>
+    <a href="https://jcr.clarivate.com/jcr/home" target="_blank" rel="noreferrer">JCR 指标来源 ↗</a>
+  </footer>
 </main></body></html>

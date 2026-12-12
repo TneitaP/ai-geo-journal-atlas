@@ -1,9 +1,9 @@
-#published { color: #d3e8e3; font-size: .85rem }
 #message:empty { display: none }
-.public-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin: 24px 0; padding: 12px 0; border-top: 1px solid var(--line); color: var(--muted) }
+.public-footer { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 24px 0; padding: 12px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem }
+.public-footer a { margin-left: auto }
 .results-table { min-width: 850px }
 .results-table th, .results-table td { width: auto }
 .detail-card #detail p { margin: .3rem 0 }
 #comparison table { min-width: 420px }
 #members td:first-child { width: auto }
-@media (max-width: 700px) { #published { font-size: .72rem } .atlas-grid > * { min-width: 0 } .mast-name { display: none } }
+@media (max-width: 700px) { .atlas-grid > * { min-width: 0 } .mast-name { display: none } .public-footer a { margin-left: 0 } }
